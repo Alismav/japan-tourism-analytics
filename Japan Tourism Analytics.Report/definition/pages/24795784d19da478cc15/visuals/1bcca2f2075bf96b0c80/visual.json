@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1bcca2f2075bf96b0c80",
+  "position": {
+    "x": 10,
+    "y": 790,
+    "z": 5000,
+    "height": 290,
+    "width": 1910,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sentiment"
+                    }
+                  },
+                  "Property": "Date"
+                }
+              },
+              "queryRef": "sentiment.Date",
+              "nativeQueryRef": "Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sentiment"
+                    }
+                  },
+                  "Property": "Headline"
+                }
+              },
+              "queryRef": "sentiment.Headline",
+              "nativeQueryRef": "Headline"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sentiment"
+                    }
+                  },
+                  "Property": "Source"
+                }
+              },
+              "queryRef": "sentiment.Source",
+              "nativeQueryRef": "Source"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sentiment"
+                    }
+                  },
+                  "Property": "Sentiment"
+                }
+              },
+              "queryRef": "sentiment.Sentiment",
+              "nativeQueryRef": "Sentiment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sentiment"
+                    }
+                  },
+                  "Property": "Score"
+                }
+              },
+              "queryRef": "Sum(sentiment.Score)",
+              "nativeQueryRef": "Score"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "1311D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "sentiment.Headline"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'\tTourism News Monitor'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

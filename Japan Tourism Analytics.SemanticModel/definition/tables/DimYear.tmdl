@@ -1,0 +1,23 @@
+table DimYear
+	lineageTag: 1b9ed8dd-8bfb-4a64-b20d-8ddc0beeb7c6
+
+	column Year
+		formatString: 0
+		lineageTag: e1bbf429-ba82-4495-83dc-f5539e31a5cc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimYear = calculated
+		mode: import
+		source =
+				
+				SELECTCOLUMNS(
+				    GENERATESERIES(2019, 2026, 1),
+				    "Year", [Value]
+				)
+
+	annotation PBI_Id = 43916851d8114467ba15cfd8b52a47dc
+

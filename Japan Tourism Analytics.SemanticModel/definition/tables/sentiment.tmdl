@@ -1,0 +1,170 @@
+table sentiment
+	lineageTag: 52e8142b-3532-45cf-8516-57c27ce2e2d2
+
+	measure 'Headline Count' = COUNTROWS(sentiment)
+		formatString: 0
+		lineageTag: 7c0e6414-4bfc-4b40-93c8-a1ace463cec7
+
+	measure 'Average Sentiment' = AVERAGE(sentiment[Score])
+		lineageTag: 7ea61f16-f904-4330-b86a-5b70bf7d1b39
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Positive Headlines' =
+			
+			CALCULATE(
+			    [Headline Count],
+			    sentiment[Sentiment] = "Positive"
+			)
+		formatString: 0
+		lineageTag: 879492e8-33c2-4bb5-ab0d-cc6989e1933d
+
+	measure 'Positive Share' =
+			
+			DIVIDE(
+			    [Positive Headlines],
+			    [Headline Count]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 950303da-b3e6-4042-b79c-f695998da615
+
+	column Headline
+		dataType: string
+		lineageTag: ceee1898-ba92-4c63-ab14-8bf1cd9f3449
+		summarizeBy: none
+		sourceColumn: Headline
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c7eaa872-1c33-4d07-954e-854eba277e84
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: df6528e6-7ebb-45e2-a381-9acbb976bc36
+			defaultHierarchy: LocalDateTable_f413fe08-0a38-4711-9023-5f2fd4e5881b.'Күндер иерархиясы'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Source
+		dataType: string
+		lineageTag: b0e03631-91c7-44bb-ae92-cee47c40440c
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column Link
+		dataType: string
+		lineageTag: 0a85e909-d101-4d72-bbde-e80258130c5d
+		summarizeBy: none
+		sourceColumn: Link
+
+		annotation SummarizationSetBy = Automatic
+
+	column Score
+		dataType: double
+		lineageTag: 1cbee7c5-4157-4055-aca6-36418c4454f7
+		summarizeBy: sum
+		sourceColumn: Score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Sentiment
+		dataType: string
+		lineageTag: 87177e44-0597-4a2a-aba0-063b33cc69dc
+		summarizeBy: none
+		sourceColumn: Sentiment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e8a957c-2c39-44b0-ac77-026bbad2e23d
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 48bfaea2-e15e-4314-80da-d6b2f55bb17b
+		summarizeBy: none
+		sourceColumn: Month
+
+		variation Variation
+			isDefault
+			relationship: 20afb4b4-5277-40cb-9ce8-213fba1c3926
+			defaultHierarchy: LocalDateTable_e8f5bf20-42bf-4542-8a63-441c99f722a8.'Күндер иерархиясы'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition sentiment = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents("C:\Users\1\Desktop\Japan Power BI\sentiment.csv"),
+				        [
+				            Delimiter=",",
+				            Columns=8,
+				            Encoding=65001,
+				            QuoteStyle=QuoteStyle.Csv
+				        ]
+				    ),
+				
+				    PromotedHeaders = Table.PromoteHeaders(
+				        Source,
+				        [PromoteAllScalars=true]
+				    ),
+				
+				    ChangedTypes = Table.TransformColumnTypes(
+				        PromotedHeaders,
+				        {
+				            {"Headline", type text},
+				            {"Date", type date},
+				            {"Source", type text},
+				            {"Link", type text},
+				            {"Score", type number},
+				            {"Sentiment", type text},
+				            {"Year", Int64.Type},
+				            {"Month", type text}
+				        },
+				        "en-US"
+				    ),
+				
+				    CleanedHeadline = Table.TransformColumns(
+				        ChangedTypes,
+				        {{"Headline", each Text.Trim(Text.Clean(_)), type text}}
+				    ),
+				
+				    RemovedOldMonth = Table.RemoveColumns(
+				        CleanedHeadline,
+				        {"Month"}
+				    ),
+				
+				    AddedMonth = Table.AddColumn(
+				        RemovedOldMonth,
+				        "Month",
+				        each Date.StartOfMonth([Date]),
+				        type date
+				    )
+				in
+				    AddedMonth
+
+	annotation PBI_NavigationStepName = Шарлау
+
+	annotation PBI_ResultType = Table
+

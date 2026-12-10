@@ -1,0 +1,119 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9569f9d0600d506bd21b",
+  "position": {
+    "x": 1058,
+    "y": 728,
+    "z": 3000,
+    "height": 352,
+    "width": 862,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimMarket"
+                    }
+                  },
+                  "Property": "Market"
+                }
+              },
+              "queryRef": "DimMarket.Market",
+              "nativeQueryRef": "Market"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "arrivals"
+                    }
+                  },
+                  "Property": "Visitors"
+                }
+              },
+              "queryRef": "arrivals.Visitors",
+              "nativeQueryRef": "Visitors"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "arrivals"
+                    }
+                  },
+                  "Property": "Market Share"
+                }
+              },
+              "queryRef": "arrivals.Market Share",
+              "nativeQueryRef": "Market Share"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "arrivals"
+                    }
+                  },
+                  "Property": "Market Rank"
+                }
+              },
+              "queryRef": "arrivals.Market Rank",
+              "nativeQueryRef": "Market Rank"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "arrivals"
+                  }
+                },
+                "Property": "Market Rank"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Market Performance Ranking'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

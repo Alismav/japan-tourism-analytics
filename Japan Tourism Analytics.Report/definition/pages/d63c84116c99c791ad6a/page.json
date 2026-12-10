@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "d63c84116c99c791ad6a",
+  "displayName": "Tourism Overview",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "190L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "2ed01a68f4c198b5012e",
+      "target": "232ce9187f3948100d78",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2ed01a68f4c198b5012e",
+      "target": "5dfb677b247b91627fb2",
+      "type": "NoFilter"
+    }
+  ]
+}

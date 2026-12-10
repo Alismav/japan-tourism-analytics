@@ -1,0 +1,116 @@
+table LocalDateTable_f413fe08-0a38-4711-9023-5f2fd4e5881b
+	isHidden
+	showAsVariationsOnly
+	lineageTag: d0408739-1d78-49f2-948e-49cbee115399
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: ae7957f8-33ed-4cca-b76a-c3f34878fbd1
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Жыл = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c0e1ddbc-6f13-43d8-a4df-ab38886a976b
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column MonthNo = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1e54956d-a695-4b34-a3b8-92b847f03f61
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Ай = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: 85f50779-1fbb-4c36-aa02-90bcb257c4e0
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column QuarterNo = INT(([MonthNo] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3a101452-0729-4fe7-a4e6-3e115654d562
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Тоқсан = [QuarterNo] & "-тоқсан"
+		dataType: string
+		isHidden
+		lineageTag: c23e23ea-0622-41ac-a8e0-46adee458fde
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column Күн = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2028207e-50d1-481a-ab06-39a3e9319ced
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Күндер иерархиясы'
+		lineageTag: 75951990-4a04-4910-9a6b-8b6c2fe4cec3
+
+		level Жыл
+			lineageTag: d128bef8-dc6e-460b-9c1d-c03e37b77762
+			column: Жыл
+
+		level Тоқсан
+			lineageTag: 9d602988-8515-4048-ae06-24a9dca9de63
+			column: Тоқсан
+
+		level Ай
+			lineageTag: 8c788891-0e49-4239-bbd5-44822f47daec
+			column: Ай
+
+		level Күн
+			lineageTag: c0178596-f445-4def-997a-669c44d6dec8
+			column: Күн
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_f413fe08-0a38-4711-9023-5f2fd4e5881b = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('sentiment'[Date])), 1, 1), Date(Year(MAX('sentiment'[Date])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+

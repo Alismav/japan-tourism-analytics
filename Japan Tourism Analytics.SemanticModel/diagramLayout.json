@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 225.49330355822326,
+            "y": 312.16729211341533
+          },
+          "nodeIndex": "arrivals",
+          "nodeLineageTag": "15f07aad-4402-4436-a2aa-ebb89debb126",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 537.6799665030012,
+            "y": 308.66462749378752
+          },
+          "nodeIndex": "spending",
+          "nodeLineageTag": "474df4ed-0c60-454f-a54f-bc63787b071f",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 226.94137836818726,
+            "y": 10.569998604291719
+          },
+          "nodeIndex": "DimMarket",
+          "nodeLineageTag": "c998bb03-7119-4831-ba0f-1a983ee5da13",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 541.94670760744293,
+            "y": 11.979331751530616
+          },
+          "nodeIndex": "DimYear",
+          "nodeLineageTag": "1b9ed8dd-8bfb-4a64-b20d-8ddc0beeb7c6",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 889.36669923319323,
+            "y": 160.60197403982596
+          },
+          "nodeIndex": "sentiment",
+          "nodeLineageTag": "52e8142b-3532-45cf-8516-57c27ce2e2d2",
+          "size": {
+            "height": 253.67866908589434,
+            "width": 234
+          },
+          "zIndex": 5
+        }
+      ],
+      "name": "Барлық кестелер",
+      "zoomValue": 70.95554390096882,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Барлық кестелер",
+  "defaultDiagram": "Барлық кестелер"
+}

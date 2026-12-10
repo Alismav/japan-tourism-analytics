@@ -1,0 +1,31 @@
+relationship 46299c00-ef37-4b2d-89e2-b2cfce7ad6de
+	joinOnDateBehavior: datePartOnly
+	fromColumn: arrivals.Month
+	toColumn: LocalDateTable_59eb8c34-9a90-44dd-9b14-dd617ddae3a7.Date
+
+relationship 58ef716e-be81-6d6f-62cf-0b3303646528
+	fromColumn: arrivals.Market
+	toColumn: DimMarket.Market
+
+relationship 0e49cceb-c891-7835-bf1d-204ccc84746b
+	fromColumn: arrivals.Year
+	toColumn: DimYear.Year
+
+relationship 9167d57e-4fdf-d708-392a-e5ba41736a71
+	fromColumn: spending.Year
+	toColumn: DimYear.Year
+
+relationship df6528e6-7ebb-45e2-a381-9acbb976bc36
+	joinOnDateBehavior: datePartOnly
+	fromColumn: sentiment.Date
+	toColumn: LocalDateTable_f413fe08-0a38-4711-9023-5f2fd4e5881b.Date
+
+relationship 20afb4b4-5277-40cb-9ce8-213fba1c3926
+	joinOnDateBehavior: datePartOnly
+	fromColumn: sentiment.Month
+	toColumn: LocalDateTable_e8f5bf20-42bf-4542-8a63-441c99f722a8.Date
+
+relationship 82cbc576-a379-6fd7-03b6-31f721b48ccc
+	fromColumn: sentiment.Year
+	toColumn: DimYear.Year
+

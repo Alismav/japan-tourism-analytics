@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f432463f94314c6f03f1",
+  "position": {
+    "x": 644,
+    "y": 70,
+    "z": 1000,
+    "height": 210,
+    "width": 676,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sentiment"
+                    }
+                  },
+                  "Property": "Average Sentiment"
+                }
+              },
+              "queryRef": "sentiment.Average Sentiment",
+              "nativeQueryRef": "Average Sentiment"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a90c935b14f7d8811f35",
+  "position": {
+    "x": 1320,
+    "y": 70,
+    "z": 2000,
+    "height": 210,
+    "width": 600,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sentiment"
+                    }
+                  },
+                  "Property": "Positive Share"
+                }
+              },
+              "queryRef": "sentiment.Positive Share",
+              "nativeQueryRef": "Positive Share"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,27 @@
+model Model
+	culture: kk-KZ
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: kk-KZ
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["arrivals","spending","sentiment"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table arrivals
+ref table DateTableTemplate_5c8382e6-5629-4037-b862-b953933bbb92
+ref table LocalDateTable_59eb8c34-9a90-44dd-9b14-dd617ddae3a7
+ref table spending
+ref table DimMarket
+ref table DimYear
+ref table sentiment
+ref table LocalDateTable_f413fe08-0a38-4711-9023-5f2fd4e5881b
+ref table LocalDateTable_e8f5bf20-42bf-4542-8a63-441c99f722a8
+
+ref cultureInfo kk-KZ
+

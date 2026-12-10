@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Japan Tourism Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e21a8e77-e534-4929-b3e9-31164a525976"
+  }
+}

@@ -1,0 +1,17 @@
+table DimMarket
+	lineageTag: c998bb03-7119-4831-ba0f-1a983ee5da13
+
+	column Market
+		lineageTag: 92b4cc0e-652a-442e-80a4-b6cd50d86473
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: arrivals[Market]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimMarket = calculated
+		mode: import
+		source = DISTINCT(arrivals[Market])
+
+	annotation PBI_Id = 0e047901da5b4727a5c6a2c6e5b5b1ef
+

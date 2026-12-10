@@ -1,0 +1,59 @@
+table spending
+	lineageTag: 474df4ed-0c60-454f-a54f-bc63787b071f
+
+	measure 'Average Spending JPY' =
+			
+			SELECTEDVALUE(spending[SpendingPerVisitorJPY])
+		lineageTag: eca7460f-a110-4d90-8d73-086a0c3e9be2
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 40069a41-c833-4d19-872c-77ef9e99b929
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpendingPerVisitorJPY
+		dataType: double
+		lineageTag: 78d0fd0f-08b3-4911-8967-ad057c0729a3
+		summarizeBy: sum
+		sourceColumn: SpendingPerVisitorJPY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SampleSize
+		dataType: int64
+		formatString: 0
+		lineageTag: a7e1eac7-3cf8-499e-b546-a5fbc19fa18b
+		summarizeBy: sum
+		sourceColumn: SampleSize
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceFile
+		dataType: string
+		lineageTag: c03aa7e5-d5ae-4d0b-bda3-a3bce866db30
+		summarizeBy: none
+		sourceColumn: SourceFile
+
+		annotation SummarizationSetBy = Automatic
+
+	partition spending = m
+		mode: import
+		source =
+				let
+				    Көз = Csv.Document(File.Contents("C:\Users\1\Desktop\Japan Power BI\spending.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Жарнамалық тақырып ретінде" = Table.PromoteHeaders(Көз, [PromoteAllScalars=true]),
+				    #"Өзгертілген түр" = Table.TransformColumnTypes(#"Жарнамалық тақырып ретінде",{{"Year", Int64.Type}, {"SpendingPerVisitorJPY", type text}, {"SampleSize", Int64.Type}, {"SourceFile", type text}}),
+				    #"Өзгертілген түр, тілмен" = Table.TransformColumnTypes(#"Өзгертілген түр", {{"SpendingPerVisitorJPY", type number}}, "en-US")
+				in
+				    #"Өзгертілген түр, тілмен"
+
+	annotation PBI_NavigationStepName = Шарлау
+
+	annotation PBI_ResultType = Table
+

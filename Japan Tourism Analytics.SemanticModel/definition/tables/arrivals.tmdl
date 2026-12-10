@@ -1,0 +1,155 @@
+table arrivals
+	lineageTag: 15f07aad-4402-4436-a2aa-ebb89debb126
+
+	measure Visitors = SUM(arrivals[VisitorCount])
+		formatString: 0
+		lineageTag: add5802a-cad5-44b0-8339-1a2de3ac5d1f
+
+	measure 'Previous Year Visitors' =
+			
+			VAR CurrentYear = SELECTEDVALUE(DimYear[Year])
+			RETURN
+			IF(
+			    NOT ISBLANK(CurrentYear),
+			    CALCULATE(
+			        [Visitors],
+			        FILTER(
+			            ALL(DimYear),
+			            DimYear[Year] = CurrentYear - 1
+			        )
+			    )
+			)
+		formatString: 0
+		lineageTag: bf8d6987-75df-4a64-8825-602bac243d7d
+
+	measure 'YoY Growth' =
+			
+			DIVIDE(
+			    [Visitors] - [Previous Year Visitors],
+			    [Previous Year Visitors]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d9e65b24-a53d-4a8a-a4f4-4e418d8f9bfc
+
+	measure 'Market Share' =
+			
+			DIVIDE(
+			    [Visitors],
+			    CALCULATE(
+			        [Visitors],
+			        REMOVEFILTERS(DimMarket)
+			    )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b2023c93-b892-4cc2-a09b-bdd767f0e5a3
+
+	measure 'Market Rank' =
+			
+			RANKX(
+			    ALLSELECTED(DimMarket[Market]),
+			    [Visitors],
+			    ,
+			    DESC,
+			    DENSE
+			)
+		formatString: 0
+		lineageTag: 96c5d6f6-45a5-40e7-9a52-aa2acaeeee9e
+
+	column Month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c4671f1f-9206-41fd-809e-2a75cdef0990
+		summarizeBy: none
+		sourceColumn: Month
+
+		variation Variation
+			isDefault
+			relationship: 46299c00-ef37-4b2d-89e2-b2cfce7ad6de
+			defaultHierarchy: LocalDateTable_59eb8c34-9a90-44dd-9b14-dd617ddae3a7.'Күндер иерархиясы'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Market
+		dataType: string
+		lineageTag: ac8ddcdc-937a-4087-828c-3a3b0d4685d2
+		summarizeBy: none
+		sourceColumn: Market
+
+		annotation SummarizationSetBy = Automatic
+
+	column VisitorCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e1ee4e1-d83f-4a0e-966d-4ad5afe05297
+		summarizeBy: sum
+		sourceColumn: VisitorCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 34d53edb-b009-4445-8e3d-7073962e5589
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 89f91ee4-fe11-4c8c-81f3-6c386566f421
+		summarizeBy: sum
+		sourceColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	partition arrivals = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents("C:\Users\1\Desktop\Japan Power BI\arrivals.csv"),
+				        [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]
+				    ),
+				    PromotedHeaders = Table.PromoteHeaders(
+				        Source, [PromoteAllScalars=true]
+				    ),
+				    ChangedTypes = Table.TransformColumnTypes(
+				        PromotedHeaders,
+				        {{"Month", type date}, {"Market", type text}, {"VisitorCount", Int64.Type}}
+				    ),
+				    TrimmedText = Table.TransformColumns(
+				        ChangedTypes, {{"Market", Text.Trim, type text}}
+				    ),
+				    CleanedText = Table.TransformColumns(
+				        TrimmedText, {{"Market", Text.Clean, type text}}
+				    ),
+				    RemovedEmptyRows = Table.SelectRows(
+				        CleanedText,
+				        each [Market] <> null and [Market] <> ""
+				        and [Month] <> null and [VisitorCount] <> null
+				    ),
+				    FilteredYears = Table.SelectRows(
+				        RemovedEmptyRows,
+				        each Date.Year([Month]) >= 2019
+				        and Date.Year([Month]) <= 2025
+				    ),
+				    ValidCounts = Table.SelectRows(
+				        FilteredYears, each [VisitorCount] >= 0
+				    ),
+				    AddedYear = Table.AddColumn(
+				        ValidCounts, "Year", each Date.Year([Month]), Int64.Type
+				    ),
+				    AddedMonthNumber = Table.AddColumn(
+				        AddedYear, "MonthNumber", each Date.Month([Month]), Int64.Type
+				    )
+				in
+				    AddedMonthNumber
+
+	annotation PBI_NavigationStepName = Шарлау
+
+	annotation PBI_ResultType = Table
+

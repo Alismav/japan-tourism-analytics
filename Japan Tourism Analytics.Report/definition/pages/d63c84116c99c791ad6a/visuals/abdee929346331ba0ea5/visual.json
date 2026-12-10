@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "abdee929346331ba0ea5",
+  "position": {
+    "x": 1112,
+    "y": 686,
+    "z": 4000,
+    "height": 268,
+    "width": 808,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "spending"
+                    }
+                  },
+                  "Property": "Average Spending JPY"
+                }
+              },
+              "queryRef": "spending.Average Spending JPY",
+              "nativeQueryRef": "Average Spending JPY"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
